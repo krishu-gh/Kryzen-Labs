@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Hire Me — Kryzen Labs</title>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Cabinet+Grotesk:wght@300;400;500;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#0A0A0B;--bg2:#0F0F11;--surface:#141416;--surface2:#1A1A1D;--ink:#F0EEE9;--muted:#5A5856;--accent:#C8A96E;--accent2:#2D5A8E;--border:rgba(255,255,255,.06);--border2:rgba(255,255,255,.1);--shadow:0 2px 40px rgba(15,14,12,.08);--shadow2:0 8px 80px rgba(15,14,12,.1);}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:'Cabinet Grotesk',sans-serif;overflow-x:hidden;cursor:none;min-height:100vh;}
+::-webkit-scrollbar{width:3px;}::-webkit-scrollbar-thumb{background:var(--accent);border-radius:2px;}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.025;}
+
+#cur{width:10px;height:10px;background:var(--ink);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);;transition:width .3s,height .3s,background .3s;}
+#cur-ring{width:36px;height:36px;border:1.5px solid rgba(15,14,12,.22);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);}
+
+.nav{position:fixed;top:0;width:100%;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:66px;background:rgba(10,10,11,.85);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);}
+.logo{font-family:'Clash Display',sans-serif;font-size:1.1rem;font-weight:700;color:#F0EEE9;text-decoration:none;letter-spacing:-.5px;display:flex;align-items:center;gap:10px;}
+.back-link{font-size:.76rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-decoration:none;display:flex;align-items:center;gap:6px;transition:color .25s;}
+.back-link:hover{color:var(--ink);}
+
+/* PAGE LAYOUT */
+.page-wrap{position:relative;z-index:1;min-height:100vh;display:grid;grid-template-columns:1fr 1.1fr;gap:0;}
+
+/* LEFT PANEL */
+.left-panel{
+  background: var(--bg2);
+  background-image:
+    linear-gradient(rgba(255,255,255,.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.022) 1px, transparent 1px);
+  background-size: 60px 60px;
+  padding:120px 56px 60px;
+  position:sticky;top:0;height:100vh;
+  display:flex;flex-direction:column;justify-content:center;
+  overflow:hidden;
+  border-right:1px solid var(--border);
+}
+.left-panel::before{
+  content:'';position:absolute;
+  bottom:-10%;right:-10%;width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(200,169,110,.07),transparent 60%);
+  pointer-events:none;
+}
+.left-panel::after{
+  content:'';position:absolute;
+  top:-20%;left:-20%;width:340px;height:340px;border-radius:50%;
+  background:radial-gradient(circle,rgba(200,169,110,.04),transparent 60%);
+  pointer-events:none;
+}
+.left-label{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:10px;margin-bottom:16px;position:relative;z-index:1;}
+.left-label::before{content:'';width:20px;height:1px;background:var(--accent);}
+.left-title{font-family:'Clash Display',sans-serif;font-size:clamp(2.2rem,4vw,3.6rem);font-weight:700;line-height:1.05;letter-spacing:-.03em;color:var(--ink);margin-bottom:20px;position:relative;z-index:1;}
+.left-title em{font-style:normal;background:linear-gradient(135deg,var(--accent),#E8C98A);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.left-desc{font-size:.93rem;color:var(--muted);line-height:1.75;margin-bottom:36px;max-width:360px;position:relative;z-index:1;}
+
+.info-cards{display:flex;flex-direction:column;gap:10px;position:relative;z-index:1;}
+.info-card{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:12px;padding:14px 18px;display:flex;align-items:center;gap:14px;}
+.info-icon{width:38px;height:38px;border-radius:10px;background:rgba(200,169,110,.1);border:1px solid rgba(200,169,110,.18);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.info-label{font-size:.6rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:3px;}
+.info-val{font-size:.84rem;color:var(--light);font-weight:500;}
+.info-val a{color:var(--light);text-decoration:none;}
+.info-val a:hover{color:var(--accent);}
+
+/* WhatsApp direct button — shiny green, white icon, black text */
+.wa-direct{
+  margin-top:20px;
+  display:flex;align-items:center;gap:12px;
+  background:linear-gradient(135deg,#25D366 0%,#20C25C 50%,#1DAF52 100%);
+  border:none;
+  border-radius:12px;padding:14px 20px;
+  text-decoration:none;
+  position:relative;z-index:1;
+  transition:all .3s;
+  box-shadow:0 4px 20px rgba(37,211,102,.3), inset 0 1px 0 rgba(255,255,255,.2);
+}
+.wa-direct:hover{
+  transform:translateX(4px) translateY(-1px);
+  box-shadow:0 8px 32px rgba(37,211,102,.45), inset 0 1px 0 rgba(255,255,255,.2);
+  background:linear-gradient(135deg,#2EE070 0%,#25D366 50%,#20C25C 100%);
+}
+.wa-icon{
+  width:36px;height:36px;border-radius:9px;
+  background:rgba(255,255,255,.2);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.wa-icon svg{width:20px;height:20px;}
+.wa-text-label{font-size:.58rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(0,0,0,.55);margin-bottom:2px;}
+.wa-text-val{font-size:.88rem;color:#000;font-weight:700;}
+
+/* RIGHT PANEL — FORM */
+.right-panel{padding:120px 56px 60px;background:var(--bg);overflow-y:auto;}
+.form-header{margin-bottom:40px;}
+.form-eyebrow{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:12px;}
+.form-title{font-family:'Clash Display',sans-serif;font-size:clamp(1.6rem,3vw,2.4rem);font-weight:700;letter-spacing:-.03em;margin-bottom:8px;}
+.form-sub{font-size:.9rem;color:var(--muted);line-height:1.6;}
+
+.form-group{margin-bottom:22px;}
+.form-label{display:block;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);margin-bottom:8px;}
+.form-input,.form-select,.form-textarea{
+  width:100%;
+  background:var(--surface);
+  border:1.5px solid var(--border2);
+  border-radius:12px;
+  padding:14px 18px;
+  font-family:'Cabinet Grotesk',sans-serif;
+  font-size:.93rem;color:var(--ink);
+  transition:all .25s;
+  outline:none;
+  appearance:none;
+}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(200,169,110,.12);background:var(--surface);}
+.form-input::placeholder,.form-textarea::placeholder{color:var(--muted);}
+.form-select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238A8680' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:40px;cursor:pointer;}
+.form-textarea{resize:vertical;min-height:100px;line-height:1.6;}
+
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+
+/* service checkboxes */
+.service-grid-check{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.service-check{position:relative;}
+.service-check input{position:absolute;opacity:0;width:0;height:0;}
+.service-check label{
+  display:flex;align-items:center;gap:10px;
+  padding:12px 16px;border-radius:10px;
+  border:1.5px solid var(--border2);background:var(--surface);
+  cursor:pointer;font-size:.85rem;font-weight:500;
+  transition:all .25s;
+}
+.service-check input:checked+label{border-color:var(--accent);background:rgba(200,169,110,.08);color:var(--ink);}
+.check-box{width:16px;height:16px;border-radius:5px;border:1.5px solid var(--border2);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .25s;}
+.service-check input:checked+label .check-box{background:var(--accent);border-color:var(--accent);}
+.check-box::after{content:'✓';font-size:.7rem;color:#fff;opacity:0;transition:opacity .2s;}
+.service-check input:checked+label .check-box::after{opacity:1;}
+
+/* submit */
+.submit-wrap{margin-top:28px;}
+.btn-submit{
+  width:100%;background:var(--ink);color:#fff;
+  padding:16px 28px;border-radius:100px;border:none;
+  font-family:'Cabinet Grotesk',sans-serif;
+  font-size:.95rem;font-weight:700;letter-spacing:.03em;
+  cursor:pointer;transition:all .3s;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+}
+.btn-submit:hover{background:var(--accent);transform:translateY(-2px);box-shadow:0 8px 32px rgba(200,169,110,.35);}
+.btn-submit svg{width:20px;height:20px;}
+.form-note{font-size:.75rem;color:var(--muted);text-align:center;margin-top:12px;line-height:1.5;}
+.form-note strong{color:var(--ink);}
+
+/* SUCCESS STATE */
+.success-state{display:none;text-align:center;padding:60px 20px;}
+.success-icon{width:72px;height:72px;border-radius:50%;background:rgba(37,211,102,.1);border:1.5px solid rgba(37,211,102,.3);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:2rem;}
+.success-title{font-family:'Clash Display',sans-serif;font-size:1.8rem;font-weight:700;margin-bottom:10px;}
+.success-desc{color:var(--muted);line-height:1.7;margin-bottom:24px;}
+.wa-final-btn{display:inline-flex;align-items:center;gap:8px;background:#25D366;color:#fff;padding:14px 28px;border-radius:100px;font-weight:700;font-size:.9rem;text-decoration:none;transition:all .3s;}
+.wa-final-btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(37,211,102,.35);}
+
+@media(max-width:900px){
+  .nav{padding:0 20px;}
+  .page-wrap{grid-template-columns:1fr;}
+  .left-panel{position:relative;height:auto;padding:100px 24px 40px;}
+  .right-panel{padding:40px 24px 60px;}
+  .form-row{grid-template-columns:1fr;}
+  .service-grid-check{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+<div id="cur"></div><div id="cur-ring"></div>
+
+<nav class="nav">
+  <a href="index.html" class="logo">
+    <svg width="24" height="24" viewBox="0 0 26 26" fill="none">
+      <rect x="2" y="2" width="3" height="22" rx="1.5" fill="#F0EEE9"/>
+      <path d="M5 13 L12 2" stroke="#F0EEE9" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M5 13 L12 24" stroke="#F0EEE9" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="18" cy="13" r="4" fill="#C8A96E"/>
+      <rect x="21" y="2" width="3" height="22" rx="1.5" fill="#F0EEE9"/>
+    </svg>
+    Kryzen Labs
+  </a>
+  <a href="index.html" class="back-link">← Back</a>
+</nav>
+
+<div class="page-wrap">
+  <!-- LEFT -->
+  <div class="left-panel">
+    <div class="left-label">Let's Work Together</div>
+    <h1 class="left-title">Tell me about<br/>your <em>project.</em></h1>
+    <p class="left-desc">Fill the form and your details land straight on my WhatsApp. I'll reply within a few hours — no bots, no delays, just me.</p>
+
+    <div class="info-cards">
+      <div class="info-card">
+        <div class="info-icon">📧</div>
+        <div>
+          <div class="info-label">Email</div>
+          <div class="info-val"><a href="mailto:workwithkrishna.co@gmail.com">workwithkrishna.co@gmail.com</a></div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">📞</div>
+        <div>
+          <div class="info-label">Phone / WhatsApp</div>
+          <div class="info-val"><a href="tel:+918318994329">+91 83189 94329</a></div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">📍</div>
+        <div>
+          <div class="info-label">Based In</div>
+          <div class="info-val">India · Available Worldwide</div>
+        </div>
+      </div>
+    </div>
+
+    <a href="https://wa.me/918318994329?text=Hey%20Krishna!%20I%20visited%20your%20portfolio%20and%20want%20to%20work%20with%20you." class="wa-direct" target="_blank">
+      <div class="wa-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      </div>
+      <div>
+        <div class="wa-text-label">Or message directly</div>
+        <div class="wa-text-val">Open WhatsApp Chat →</div>
+      </div>
+    </a>
+  </div>
+
+  <!-- RIGHT — FORM -->
+  <div class="right-panel">
+    <div id="form-wrap">
+      <div class="form-header">
+        <div class="form-eyebrow">New Project Inquiry</div>
+        <h2 class="form-title">What can I build for you?</h2>
+        <p class="form-sub">Share your project details below. Once you submit, your info comes straight to my WhatsApp and you'll be connected with me instantly.</p>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Your Name *</label>
+          <input id="f-name" type="text" class="form-input" placeholder="John Doe"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Your WhatsApp / Phone *</label>
+          <input id="f-phone" type="tel" class="form-input" placeholder="+91 9XXXXXXXXX"/>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input id="f-email" type="email" class="form-input" placeholder="you@email.com"/>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">What do you need? *</label>
+        <div class="service-grid-check">
+          <div class="service-check"><input type="checkbox" id="s1" value="Video Editing"/><label for="s1"><div class="check-box"></div>🎬 Video Editing</label></div>
+          <div class="service-check"><input type="checkbox" id="s2" value="Graphic Design"/><label for="s2"><div class="check-box"></div>🎨 Graphic Design</label></div>
+          <div class="service-check"><input type="checkbox" id="s3" value="Web Development"/><label for="s3"><div class="check-box"></div>💻 Web Development</label></div>
+          <div class="service-check"><input type="checkbox" id="s4" value="Digital Marketing"/><label for="s4"><div class="check-box"></div>📱 Digital Marketing</label></div>
+          <div class="service-check"><input type="checkbox" id="s5" value="Brand Strategy"/><label for="s5"><div class="check-box"></div>🚀 Brand Strategy</label></div>
+          <div class="service-check"><input type="checkbox" id="s6" value="Other"/><label for="s6"><div class="check-box"></div>✨ Other / Multiple</label></div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Budget Range</label>
+          <select id="f-budget" class="form-select">
+            <option value="" disabled selected>Select range</option>
+            <option>Under ₹5,000</option>
+            <option>₹5,000 – ₹15,000</option>
+            <option>₹15,000 – ₹30,000</option>
+            <option>₹30,000 – ₹60,000</option>
+            <option>₹60,000+</option>
+            <option>Let's discuss</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Timeline</label>
+          <select id="f-timeline" class="form-select">
+            <option value="" disabled selected>How soon?</option>
+            <option>ASAP</option>
+            <option>Within 1 week</option>
+            <option>Within 2 weeks</option>
+            <option>Within a month</option>
+            <option>Flexible</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Tell me about your project *</label>
+        <textarea id="f-msg" class="form-textarea" rows="4" placeholder="What's the project? What are you trying to achieve? Any references or links? The more detail, the better."></textarea>
+      </div>
+
+      <div class="submit-wrap">
+        <button class="btn-submit" onclick="submitForm()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          Send Details to WhatsApp
+        </button>
+        <p class="form-note">Your details go directly to <strong>Krishna's WhatsApp</strong>. You'll be redirected to chat instantly after submitting.</p>
+      </div>
+    </div>
+
+    <!-- SUCCESS -->
+    <div class="success-state" id="success-state">
+      <div class="success-icon">✅</div>
+      <h2 class="success-title">Details sent!</h2>
+      <p class="success-desc">Your project info is on its way to Krishna. Click below to open WhatsApp and continue the conversation right now.</p>
+      <a id="wa-open-btn" href="https://wa.me/918318994329" target="_blank" class="wa-final-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Open WhatsApp & Chat Now →
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+// Cursor
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function a(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(a);})();
+document.querySelectorAll('a,button,label,select,input,textarea').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='40px';cur.style.height='40px';cur.style.background='rgba(200,169,110,.3)';ring.style.opacity='0';});
+  el.addEventListener('mouseleave',()=>{cur.style.width='10px';cur.style.height='10px';cur.style.background='var(--ink)';ring.style.opacity='1';});
+});
+
+function submitForm(){
+  const name=document.getElementById('f-name').value.trim();
+  const phone=document.getElementById('f-phone').value.trim();
+  const email=document.getElementById('f-email').value.trim();
+  const msg=document.getElementById('f-msg').value.trim();
+  const budget=document.getElementById('f-budget').value;
+  const timeline=document.getElementById('f-timeline').value;
+  const services=[...document.querySelectorAll('.service-check input:checked')].map(c=>c.value).join(', ')||'Not specified';
+
+  if(!name){alert('Please enter your name.');document.getElementById('f-name').focus();return;}
+  if(!phone){alert('Please enter your WhatsApp number.');document.getElementById('f-phone').focus();return;}
+  if(!msg){alert('Please describe your project.');document.getElementById('f-msg').focus();return;}
+
+  const waMsg=
+`🎯 *New Project Inquiry — Kryzen Labs*
+
+👤 *Name:* ${name}
+📞 *Phone:* ${phone}
+${email?`📧 *Email:* ${email}\n`:''}
+🛠 *Services Needed:* ${services}
+💰 *Budget:* ${budget||'Not specified'}
+⏱ *Timeline:* ${timeline||'Not specified'}
+
+📝 *Project Details:*
+${msg}
+
+---
+_Sent via kryzenlabs.com_`;
+
+  const encoded=encodeURIComponent(waMsg);
+  const waURL=`https://wa.me/918318994329?text=${encoded}`;
+
+  // Update success button href with pre-filled message
+  document.getElementById('wa-open-btn').href = waURL;
+
+  // Show success state
+  document.getElementById('form-wrap').style.display='none';
+  document.getElementById('success-state').style.display='block';
+
+  // Auto-open WhatsApp
+  setTimeout(()=>window.open(waURL,'_blank'),400);
+}
+</script>
+</body>
+</html>

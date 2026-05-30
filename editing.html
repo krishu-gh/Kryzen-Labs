@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Editing Works — Kryzen Labs</title>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Cabinet+Grotesk:wght@300;400;500;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#0A0A0B;--bg2:#0F0F11;--surface:#141416;--surface2:#1A1A1D;--ink:#F0EEE9;--muted:#5A5856;--light:#9A9895;--accent:#C8A96E;--gold2:#E8C98A;--border:rgba(255,255,255,.06);--border2:rgba(255,255,255,.1);}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:'Cabinet Grotesk',sans-serif;overflow-x:hidden;cursor:none;}
+::-webkit-scrollbar{width:3px;}::-webkit-scrollbar-thumb{background:var(--accent);}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.025;}
+
+/* CURSOR */
+#cur{width:8px;height:8px;background:var(--accent);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);box-shadow:0 0 10px rgba(200,169,110,.5);transition:width .3s,height .3s,opacity .3s;}
+#cur-ring{width:32px;height:32px;border:1px solid rgba(200,169,110,.3);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);}
+
+/* NAV */
+.nav{position:fixed;top:0;width:100%;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:68px;background:rgba(10,10,11,.88);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);}
+.logo-link{text-decoration:none;display:flex;align-items:center;gap:13px;}
+.logo-text-wrap{display:flex;flex-direction:column;line-height:1;}
+.logo-kryzen{font-family:'Clash Display',sans-serif;font-size:.92rem;font-weight:700;letter-spacing:.2em;color:var(--ink);}
+.logo-labs{font-size:.46rem;font-weight:600;letter-spacing:.3em;color:var(--muted);margin-top:3px;}
+.back-link{font-size:.72rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .25s;}
+.back-link:hover{color:var(--accent);}
+
+/* HERO */
+.page-hero{position:relative;z-index:1;padding:110px 48px 60px;border-bottom:1px solid var(--border);}
+.page-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 80% 50%,rgba(200,169,110,.07),transparent 60%);pointer-events:none;}
+.hero-inner{max-width:1200px;margin:0 auto;display:flex;align-items:flex-end;justify-content:space-between;gap:40px;flex-wrap:wrap;position:relative;z-index:1;}
+.sec-label{font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.sec-label::before{content:'';width:20px;height:1px;background:var(--accent);}
+.page-title{font-family:'Clash Display',sans-serif;font-size:clamp(2.5rem,6vw,5rem);font-weight:700;letter-spacing:-.03em;line-height:1;}
+.page-desc{color:var(--muted);font-size:.95rem;line-height:1.7;max-width:400px;margin-top:14px;}
+.count-num{font-family:'Clash Display',sans-serif;font-size:3.5rem;font-weight:700;color:var(--accent);line-height:1;text-align:right;}
+.count-label{font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:4px;text-align:right;}
+
+/* FILTER */
+.filter-strip{position:relative;z-index:1;border-bottom:1px solid var(--border);background:var(--surface);}
+.filter-inner{max-width:1200px;margin:0 auto;padding:14px 48px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;}
+.filter-inner::-webkit-scrollbar{display:none;}
+.f-btn{font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:7px 16px;border-radius:100px;border:1px solid var(--border2);background:none;color:var(--muted);cursor:pointer;white-space:nowrap;transition:all .25s;}
+.f-btn:hover,.f-btn.active{border-color:var(--accent);color:var(--ink);background:rgba(200,169,110,.08);}
+
+/* GRID */
+.works-section{position:relative;z-index:1;padding:60px 48px 100px;}
+.works-inner{max-width:1200px;margin:0 auto;}
+.works-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:24px;}
+
+/* CARD */
+.work-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:20px;
+  overflow:hidden;
+  transition:all .4s ease;
+  text-decoration:none;
+  display:block;
+  color:var(--ink);
+}
+.work-card::before{content:'';display:block;height:2px;background:linear-gradient(90deg,var(--accent),var(--gold2));transform:scaleX(0);transform-origin:left;transition:transform .35s;}
+.work-card:hover{transform:translateY(-6px);box-shadow:0 20px 60px rgba(0,0,0,.5);border-color:var(--border2);color:var(--ink);}
+.work-card:hover::before{transform:scaleX(1);}
+
+/* YOUTUBE THUMBNAIL */
+.yt-thumb{
+  width:100%;aspect-ratio:16/9;
+  position:relative;overflow:hidden;
+  background:var(--surface2);
+  display:block;
+}
+.yt-thumb img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .5s ease;
+}
+.work-card:hover .yt-thumb img{transform:scale(1.04);}
+
+/* Play button overlay */
+.yt-play{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(0,0,0,.35);
+  transition:background .3s;
+}
+.work-card:hover .yt-play{background:rgba(0,0,0,.55);}
+.yt-play-btn{
+  width:60px;height:60px;border-radius:50%;
+  background:rgba(255,0,0,.85);
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .3s, background .3s;
+  box-shadow:0 4px 24px rgba(0,0,0,.4);
+}
+.work-card:hover .yt-play-btn{transform:scale(1.12);background:rgba(255,0,0,1);}
+/* YouTube play triangle */
+.yt-play-btn::after{
+  content:'';
+  width:0;height:0;
+  border-style:solid;
+  border-width:10px 0 10px 18px;
+  border-color:transparent transparent transparent #fff;
+  margin-left:4px;
+}
+
+/* YT label badge */
+.yt-badge{
+  position:absolute;bottom:10px;right:10px;
+  background:rgba(0,0,0,.75);
+  border-radius:4px;padding:3px 7px;
+  font-size:.6rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:#fff;backdrop-filter:blur(4px);
+}
+
+/* CARD INFO */
+.work-info{padding:22px;}
+.work-meta{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+.work-tag{font-size:.6rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border:1px solid rgba(200,169,110,.25);background:rgba(200,169,110,.06);padding:3px 10px;border-radius:100px;}
+.work-year{font-size:.65rem;color:var(--muted);}
+.work-title{font-family:'Clash Display',sans-serif;font-size:1.05rem;font-weight:600;letter-spacing:-.01em;margin-bottom:6px;}
+.work-desc{font-size:.82rem;color:var(--muted);line-height:1.65;margin-bottom:14px;}
+.watch-btn{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border-bottom:1px solid rgba(200,169,110,.3);padding-bottom:1px;transition:border-color .25s;}
+.work-card:hover .watch-btn{border-color:var(--accent);}
+
+/* FOOTER */
+footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:24px 48px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;background:var(--surface);}
+.footer-copy{font-size:.74rem;color:var(--muted);}
+.footer-copy strong{color:var(--light);}
+
+@media(max-width:768px){
+  .nav{padding:0 20px;}
+  .page-hero,.works-section{padding-inline:20px;}
+  .filter-inner{padding-inline:20px;}
+  .works-grid{grid-template-columns:1fr;}
+  footer{padding:20px;flex-direction:column;text-align:center;}
+}
+</style>
+</head>
+<body>
+<div id="cur"></div><div id="cur-ring"></div>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="index.html" class="logo-link">
+    <svg width="36" height="36" viewBox="0 0 48 48" fill="none">
+      <defs>
+        <linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#D0D0D8"/><stop offset="35%" stop-color="#F2F2F5"/>
+          <stop offset="65%" stop-color="#B0B0B8"/><stop offset="100%" stop-color="#C8A96E"/>
+        </linearGradient>
+        <linearGradient id="lg2" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#C8A96E"/><stop offset="50%" stop-color="#E8C98A"/><stop offset="100%" stop-color="#C0952A"/>
+        </linearGradient>
+      </defs>
+      <rect x="5" y="7" width="4.5" height="34" rx="1" fill="url(#lg1)"/>
+      <path d="M9.5 24 L25 7" stroke="url(#lg1)" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M9.5 24 L25 41" stroke="url(#lg1)" stroke-width="4.5" stroke-linecap="round"/>
+      <rect x="28" y="7" width="4.5" height="34" rx="1" fill="url(#lg1)"/>
+      <rect x="28" y="36.5" width="14.5" height="4.5" rx="1" fill="url(#lg2)"/>
+      <rect x="21" y="19.5" width="5.5" height="5.5" rx=".6" fill="url(#lg2)" transform="rotate(45 23.75 22.25)"/>
+    </svg>
+    <div class="logo-text-wrap">
+      <span class="logo-kryzen">KRYZEN</span>
+      <span class="logo-labs">— LABS —</span>
+    </div>
+  </a>
+  <a href="index.html" class="back-link">← Home</a>
+</nav>
+
+<!-- HERO -->
+<section class="page-hero">
+  <div class="hero-inner">
+    <div>
+      <div class="sec-label">Domain 01</div>
+      <h1 class="page-title">Video Editing</h1>
+      <p class="page-desc">Cinematic cuts, anime edits, reels, motion graphics — every frame built to hold attention and tell a story.</p>
+    </div>
+    <div>
+      <div class="count-num" id="count-num">0</div>
+      <div class="count-label">Projects</div>
+    </div>
+  </div>
+</section>
+
+<!-- FILTER -->
+<div class="filter-strip">
+  <div class="filter-inner">
+    <button class="f-btn active" onclick="setFilter(this,'all')">All</button>
+    <button class="f-btn" onclick="setFilter(this,'anime')">Anime Edit</button>
+    <button class="f-btn" onclick="setFilter(this,'reel')">Reel</button>
+    <button class="f-btn" onclick="setFilter(this,'cinematic')">Cinematic</button>
+    <button class="f-btn" onclick="setFilter(this,'motion')">Motion Graphics</button>
+    <button class="f-btn" onclick="setFilter(this,'client')">Client Work</button>
+  </div>
+</div>
+
+<!-- GRID -->
+<section class="works-section">
+  <div class="works-inner">
+    <div class="works-grid" id="works-grid"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-copy">© 2025 <strong>Kryzen Labs</strong> — Video Editing</div>
+  <a href="index.html" class="back-link">← Back to Home</a>
+</footer>
+
+<script src="works/works-config.js"></script>
+<script>
+// Cursor
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function a(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(a);})();
+document.querySelectorAll('a,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='36px';cur.style.height='36px';cur.style.opacity='.3';ring.style.opacity='0';});
+  el.addEventListener('mouseleave',()=>{cur.style.width='8px';cur.style.height='8px';cur.style.opacity='1';ring.style.opacity='1';});
+});
+
+// Extract YouTube video ID from any YouTube URL format
+function getYTId(url) {
+  if (!url) return null;
+  const patterns = [
+    /youtube\.com\/watch\?v=([^&]+)/,
+    /youtu\.be\/([^?]+)/,
+    /youtube\.com\/shorts\/([^?]+)/,
+    /youtube\.com\/embed\/([^?]+)/,
+  ];
+  for (const p of patterns) {
+    const m = url.match(p);
+    if (m) return m[1];
+  }
+  return null;
+}
+
+// Get YouTube thumbnail URL
+function getYTThumb(id) {
+  return `https://img.youtube.com/vi/${id}/maxresdefault.jpg`;
+}
+
+// Category label map
+const catLabel = {
+  anime:'Anime Edit', reel:'Reel', cinematic:'Cinematic',
+  motion:'Motion Graphics', client:'Client Work'
+};
+
+// Render cards
+function render() {
+  const grid = document.getElementById('works-grid');
+  document.getElementById('count-num').textContent = EDITING_WORKS.length + '+';
+
+  grid.innerHTML = EDITING_WORKS.map(w => {
+    const id = getYTId(w.youtubeUrl);
+    const thumb = id ? getYTThumb(id) : '';
+    const link = w.youtubeUrl || '#';
+    const label = catLabel[w.category] || w.category;
+
+    return `
+    <a class="work-card" href="${link}" target="_blank" rel="noopener" data-cat="${w.category}">
+      <div class="yt-thumb">
+        ${thumb
+          ? `<img src="${thumb}" alt="${w.title}" loading="lazy"
+               onerror="this.src='https://img.youtube.com/vi/${id}/hqdefault.jpg'" />`
+          : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:rgba(200,169,110,.3);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;">Paste YouTube URL in config</div>`
+        }
+        <div class="yt-play">
+          <div class="yt-play-btn"></div>
+        </div>
+        <div class="yt-badge">YouTube</div>
+      </div>
+      <div class="work-info">
+        <div class="work-meta">
+          <span class="work-tag">${label}</span>
+          <span class="work-year">${w.year}</span>
+        </div>
+        <div class="work-title">${w.title}</div>
+        <div class="work-desc">${w.desc}</div>
+        <div class="watch-btn">Watch on YouTube ↗</div>
+      </div>
+    </a>`;
+  }).join('');
+}
+render();
+
+// Filter
+function setFilter(btn, cat) {
+  document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.work-card').forEach(c => {
+    c.style.display = (cat === 'all' || c.dataset.cat === cat) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>
